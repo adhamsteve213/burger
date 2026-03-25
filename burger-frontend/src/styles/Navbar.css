@@ -1,0 +1,301 @@
+.navbar {
+  background-color: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: 70px;
+}
+
+.navbar-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+}
+
+.navbar-logo {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #ff6b35;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.navbar-logo:hover {
+  color: #e55a2b;
+}
+
+.menu-icon {
+  display: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: #333;
+}
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+  margin: 0;
+}
+
+.nav-item {
+  position: relative;
+}
+
+.nav-link {
+  color: #333;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 8px 0;
+  transition: color 0.3s;
+  position: relative;
+}
+
+.nav-link:hover {
+  color: #ff6b35;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: #ff6b35;
+  transition: width 0.3s;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-icon {
+  position: relative;
+  font-size: 1.4rem;
+  color: #333;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.nav-icon:hover {
+  color: #ff6b35;
+}
+
+.badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background-color: #ff6b35;
+  color: white;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: bold;
+}
+
+.user-menu {
+  position: relative;
+}
+
+.user-icon {
+  font-size: 1.4rem;
+  color: #333;
+  cursor: pointer;
+}
+
+.user-dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background-color: white;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  padding: 15px;
+  min-width: 150px;
+  margin-top: 10px;
+}
+
+.user-menu:hover .user-dropdown {
+  display: block;
+}
+
+.user-name {
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.logout-btn {
+  background-color: #ff6b35;
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  width: 100%;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background-color 0.3s;
+}
+
+.logout-btn:hover {
+  background-color: #e55a2b;
+}
+
+.btn-login,
+.btn-signup {
+  padding: 8px 20px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.btn-login {
+  color: #ff6b35;
+  border: 2px solid #ff6b35;
+}
+
+.btn-login:hover {
+  background-color: #ff6b35;
+  color: white;
+}
+
+.btn-signup {
+  background-color: #ff6b35;
+  color: white;
+}
+
+.btn-signup:hover {
+  background-color: #e55a2b;
+}
+
+/* Admin Dropdown Styles */
+.admin-dropdown {
+  position: relative;
+}
+
+.admin-link {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  color: #ff6b35;
+  font-weight: 600;
+}
+
+.dropdown-icon {
+  font-size: 0.8rem;
+  transition: transform 0.3s;
+}
+
+.admin-dropdown:hover .dropdown-icon {
+  transform: rotate(180deg);
+}
+
+.admin-submenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: white;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+  padding: 10px 0;
+  min-width: 180px;
+  margin-top: 10px;
+  list-style: none;
+  z-index: 1001;
+}
+
+.admin-submenu li {
+  padding: 0;
+}
+
+.submenu-link {
+  display: block;
+  padding: 12px 20px;
+  color: #333;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: all 0.3s;
+}
+
+.submenu-link:hover {
+  background-color: #fff5f2;
+  color: #ff6b35;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .menu-icon {
+    display: block;
+  }
+
+  .nav-menu {
+    position: fixed;
+    left: -100%;
+    top: 70px;
+    flex-direction: column;
+    background-color: white;
+    width: 100%;
+    text-align: center;
+    transition: left 0.3s;
+    box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+    padding: 20px 0;
+    gap: 0;
+  }
+
+  .nav-menu.active {
+    left: 0;
+  }
+
+  .nav-item {
+    padding: 15px 0;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .navbar-actions {
+    gap: 15px;
+  }
+
+  .btn-login,
+  .btn-signup {
+    padding: 6px 15px;
+    font-size: 0.9rem;
+  }
+
+  /* Admin dropdown on mobile */
+  .admin-submenu {
+    position: static;
+    box-shadow: none;
+    margin-top: 0;
+    padding: 0;
+    background-color: #f8f9fa;
+    border-radius: 0;
+  }
+
+  .submenu-link {
+    padding: 10px 30px;
+    font-size: 0.9rem;
+  }
+}
